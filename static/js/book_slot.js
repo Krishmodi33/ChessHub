@@ -522,6 +522,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
           body: JSON.stringify({
             amount: data.total,
+            booking: {
+              plan: selectedPlan,
+              dates: selectedDates,
+              table: selectedTable,
+              time: selectedTime,
+              weekdays: selectedWeekdays,
+            },
           }),
         })
           .then((r) => r.json())

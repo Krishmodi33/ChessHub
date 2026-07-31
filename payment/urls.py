@@ -15,4 +15,10 @@ urlpatterns = [
         name="verify_payment"
     ),
 
+    path(
+        "webhook/",
+        views.razorpay_webhook,
+        name="razorpay_webhook"
+    ),
+
 ]
