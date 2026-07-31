@@ -1,0 +1,62 @@
+{% extends 'base.html' %} {% load static %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/confirm_booking.css' %}" />
+{% endblock %} {% block content %}
+
+<div class="confirm-container">
+  <h1>Confirm Your Booking</h1>
+
+  <p class="subtitle">Please review your booking details before confirming.</p>
+
+  <div class="booking-card">
+    <table>
+      <tbody>
+        <tr>
+          <th>Plan</th>
+          <td>{{ booking.plan|title }}</td>
+        </tr>
+
+        <tr>
+          <th>Time Slot</th>
+          <td>{{ booking.time }}</td>
+        </tr>
+
+        <tr>
+          <th>Table</th>
+          <td>{{ booking.table }}</td>
+        </tr>
+
+        <tr>
+          <th>Selected Dates</th>
+          <td>
+            <div class="date-list">
+              {% for date in booking.dates %}
+              <span class="date-chip"> {{ date }} </span>
+              {% empty %}
+              <span>No dates selected</span>
+              {% endfor %}
+            </div>
+          </td>
+        </tr>
+
+        <tr class="total-row">
+          <th>Total Amount</th>
+          <td>
+            <strong>₹{{ booking.total }}</strong>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <form method="post" action="{% url 'save_booking' %}">
+    {% csrf_token %}
+
+    <div class="button-group">
+      <a href="{% url 'book_slot' %}" class="back-btn"> ← Back </a>
+
+      <button type="submit" class="confirm-btn">Confirm Booking</button>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

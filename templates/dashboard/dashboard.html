@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block extra_css %}
+
+<link
+    href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.css"
+    rel="stylesheet"
+/>
+
+{% endblock %}
+
+{% block content %}
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+
+    <div>
+
+        <h1>Dashboard</h1>
+
+        <p>
+
+            Welcome back,
+            {% if profile %}
+                {{ profile.full_name }}
+            {% else %}
+                ChessHub Member
+            {% endif %}
+
+        </p>
+
+    </div>
+
+    <div class="profile-small">
+
+        {% if profile and profile.profile_picture %}
+
+            <img src="{{ profile.profile_picture.url }}" alt="">
+
+        {% else %}
+
+            <img src="{% static 'images/chess.png' %}" alt="">
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- HERO -->
+
+<section class="hero-card">
+
+    <div class="hero-left">
+
+        <div class="hero-image">
+
+            {% if profile and profile.profile_picture %}
+
+                <img src="{{ profile.profile_picture.url }}" alt="">
+
+            {% else %}
+
+                <img src="{% static 'images/chess.png' %}" alt="">
+
+            {% endif %}
+
+        </div>
+
+        <div class="hero-content">
+
+            <h2>
+
+                {% if profile %}
+                    {{ profile.full_name }}
+                {% else %}
+                    ChessHub Member
+                {% endif %}
+
+            </h2>
+
+            <span>Chess Player</span>
+
+            <div class="rating">
+
+                <i class="fa-solid fa-star"></i>
+
+                <span>Ready to play</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <a href="{% url 'book_slot' %}">
+
+            Book Slot
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="card">
+
+        <div>
+
+            <h3>Total Slots</h3>
+
+            <h1>{{ total_slots }}</h1>
+
+        </div>
+
+        <i class="fa-solid fa-calendar"></i>
+
+    </div>
+
+    <div class="card">
+
+        <div>
+
+            <h3>Active Slots</h3>
+
+            <h1>{{ active_slots }}</h1>
+
+        </div>
+
+        <i class="fa-solid fa-circle-check"></i>
+
+    </div>
+
+    <div class="card">
+
+        <div>
+
+            <h3>Holiday Shifted</h3>
+
+            <h1>{{ holiday }}</h1>
+
+        </div>
+
+        <i class="fa-solid fa-arrows-rotate"></i>
+
+    </div>
+
+    <div class="card">
+
+        <div>
+
+            <h3>Cancelled</h3>
+
+            <h1>{{ cancelled }}</h1>
+
+        </div>
+
+        <i class="fa-solid fa-circle-xmark"></i>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-bottom">
+
+    <div class="calendar-card">
+
+        <div id="year-calendar"></div>
+
+    </div>
+
+</section>
+
+{% endblock %}   <!-- Close content block here -->
+
+{% block extra_js %}
+
+<script>
+const bookedDates = JSON.parse('{{ booked_dates|escapejs }}');
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const calendar = document.getElementById("year-calendar");
+
+    const year = new Date().getFullYear();
+
+    const monthNames = [
+        "January","February","March",
+        "April","May","June",
+        "July","August","September",
+        "October","November","December"
+    ];
+
+    const dayNames = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+    const today = new Date();
+
+    for (let month = 0; month < 12; month++) {
+
+        const monthBox = document.createElement("div");
+        monthBox.className = "month-box";
+
+        const title = document.createElement("h3");
+        title.innerText = monthNames[month];
+        monthBox.appendChild(title);
+
+        const week = document.createElement("div");
+        week.className = "weekdays";
+
+        dayNames.forEach(day => {
+            const d = document.createElement("span");
+            d.innerText = day;
+            week.appendChild(d);
+        });
+
+        monthBox.appendChild(week);
+
+        const grid = document.createElement("div");
+        grid.className = "days-grid";
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const totalDays = new Date(year, month + 1, 0).getDate();
+
+        for (let i = 0; i < firstDay; i++) {
+            const blank = document.createElement("div");
+            blank.className = "blank";
+            grid.appendChild(blank);
+        }
+
+        for (let day = 1; day <= totalDays; day++) {
+
+            const cell = document.createElement("div");
+            cell.className = "day";
+            cell.innerText = day;
+
+            const formatted =
+                `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+            if (
+                today.getFullYear() === year &&
+                today.getMonth() === month &&
+                today.getDate() === day
+            ) {
+                cell.classList.add("today");
+            }
+
+            if (bookedDates.includes(formatted)) {
+                cell.classList.add("booked");
+            }
+
+            cell.addEventListener("click", function () {
+
+                document
+                    .querySelectorAll(".selected")
+                    .forEach(x => x.classList.remove("selected"));
+
+                cell.classList.add("selected");
+
+                console.log(formatted);
+
+            });
+
+            grid.appendChild(cell);
+        }
+
+        monthBox.appendChild(grid);
+        calendar.appendChild(monthBox);
+    }
+
+});
+</script>
+
+{% endblock %}
+
+
+

@@ -1,0 +1,93 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{% block title %}ChessHub{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    {% block extra_css %}{% endblock %}
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- ================= SIDEBAR ================= -->
+
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="{% static 'images/logo.png' %}" alt="ChessHub" />
+          <h2>ChessHub</h2>
+        </div>
+
+        <ul>
+          <li
+            class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+          >
+            <a href="{% url 'dashboard' %}">
+              <i class="fa-solid fa-house"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <li
+            class="{% if request.resolver_match.url_name == 'book_slot' %}active{% endif %}"
+          >
+            <a href="{% url 'book_slot' %}">
+              <i class="fa-solid fa-calendar-days"></i>
+              <span>Book Slot</span>
+            </a>
+          </li>
+
+          <li
+            class="{% if request.resolver_match.url_name == 'booking_list' or request.resolver_match.url_name == 'booking_detail' %}active{% endif %}"
+          >
+            <a href="{% url 'booking_list' %}">
+              <i class="fa-solid fa-list-check"></i>
+              <span>Booking Management</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="logout">
+          <a href="{% url 'logout' %}">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- ================= MAIN CONTENT ================= -->
+
+      <main class="main">
+        {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+                <div class="message {{ message.tags }}">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book Tournament{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/book_slot.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="booking-wrapper">
+  <div class="page-title">
+    <h1>Book Your Tournament</h1>
+    <p>Reserve your chess table quickly and easily.</p>
+  </div>
+
+  <div class="plans">
+    <div class="plan-card active" data-plan="basic">
+      <h3>Basic</h3>
+      <h2>₹300</h2>
+      <span>1 Booking</span>
+    </div>
+
+    <div class="plan-card" data-plan="monthly">
+      <h3>Monthly Premium</h3>
+      <h2>₹2400</h2>
+      <span>8 Slots / Month</span>
+    </div>
+
+    <div class="plan-card" data-plan="custom">
+      <h3>Custom</h3>
+      <h2>₹300</h2>
+      <span>Per Slot</span>
+    </div>
+  </div>
+
+  <div id="weekdayContainer" class="weekday-container">
+    <h3>Select Weekday</h3>
+    <div class="weekday-grid">
+      <button type="button">Monday</button>
+      <button type="button">Tuesday</button>
+      <button type="button">Wednesday</button>
+      <button type="button">Thursday</button>
+      <button type="button">Friday</button>
+      <button type="button">Saturday</button>
+      <button type="button">Sunday</button>
+    </div>
+  </div>
+
+  <div class="time-section">
+    <h2>Select Time</h2>
+    <div class="time-grid">
+      <button class="time-card">09:00 AM</button>
+      <button class="time-card">10:00 AM</button>
+      <button class="time-card">11:00 AM</button>
+      <button class="time-card">12:00 PM</button>
+      <button class="time-card">01:00 PM</button>
+      <button class="time-card">02:00 PM</button>
+      <button class="time-card">03:00 PM</button>
+      <button class="time-card">04:00 PM</button>
+      <button class="time-card">05:00 PM</button>
+    </div>
+  </div>
+
+  <div class="booking-content">
+    <div class="calendar-panel">
+      <div id="calendar"></div>
+    </div>
+
+    <div class="summary-panel">
+      <div class="summary-card">
+        <h2>Booking Summary</h2>
+        <hr />
+        <div class="summary-row">
+          <span>Plan</span>
+          <strong id="summaryPlan">Basic</strong>
+        </div>
+        <div class="summary-row">
+          <span>Time</span>
+          <strong id="summaryTime">--</strong>
+        </div>
+        <div class="summary-row">
+          <span>Table</span>
+          <select id="tableSelect">
+            <option>Table 1</option>
+            <option>Table 2</option>
+            <option>Table 3</option>
+            <option>Table 4</option>
+          </select>
+        </div>
+        <div class="summary-row">
+          <span>Selected Dates</span>
+        </div>
+        <div id="selectedDates" class="selected-dates">No Date Selected</div>
+        <div class="summary-row">
+          <span>Slots</span>
+          <strong id="slotCount">0</strong>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <strong id="totalPrice">₹0</strong>
+        </div>
+        <button id="proceedBtn">Proceed To Booking</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js"></script>
+<script src="{% static 'js/book_slot.js' %}"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+{% endblock %}

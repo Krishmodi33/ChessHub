@@ -1,0 +1,153 @@
+.confirm-container {
+  max-width: 720px;
+  margin: 20px auto;
+}
+
+.confirm-container h1 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff, #ffd876);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  text-align: center;
+
+  color: #94a3b8;
+
+  margin-top: 8px;
+
+  margin-bottom: 30px;
+
+  font-size: 15px;
+}
+
+.booking-card {
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.85), rgba(20, 27, 41, 0.85));
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.booking-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.booking-card th,
+.booking-card td {
+  padding: 18px 24px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.booking-card tr:last-child th,
+.booking-card tr:last-child td {
+  border-bottom: none;
+}
+
+.booking-card th {
+  color: #94a3b8;
+  font-weight: 500;
+  width: 40%;
+}
+
+.booking-card td {
+  color: #fff;
+  font-weight: 500;
+}
+
+.total-row {
+  background: rgba(240, 185, 58, 0.08);
+}
+
+.date-list {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.date-chip {
+  background: #2563eb;
+
+  color: #fff;
+
+  padding: 8px 14px;
+
+  border-radius: 30px;
+
+  font-size: 14px;
+}
+
+.total-row td strong {
+  background: linear-gradient(135deg, #ffd876, #f0b93a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  font-size: 24px;
+}
+
+.button-group {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-top: 30px;
+}
+
+.back-btn {
+  flex: 1;
+
+  text-align: center;
+
+  padding: 15px;
+
+  border-radius: 12px;
+
+  background: rgba(71, 85, 105, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  color: #fff;
+
+  text-decoration: none;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: rgba(51, 65, 85, 0.8);
+  transform: translateY(-2px);
+}
+
+.confirm-btn {
+  flex: 2;
+  padding: 15px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  transition: 0.3s;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+}
+
+.confirm-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4);
+}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Delete Booking
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+href="{% static 'booking_management/css/booking_management.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="modal-wrapper">
+
+    <div class="slot-card">
+
+        <h2>Delete Booking</h2>
+
+        <p class="delete-text">
+
+            Are you sure you want to delete this booking?
+
+        </p>
+
+        <div class="detail">
+
+            <strong>Date</strong>
+
+            <span>
+
+                {{ booking.date }}
+
+            </span>
+
+        </div>
+
+        <div class="detail">
+
+            <strong>Time</strong>
+
+            <span>
+
+                {{ booking.time }}
+
+            </span>
+
+        </div>
+
+        <div class="detail">
+
+            <strong>Plan</strong>
+
+            <span>
+
+                {{ booking.plan }}
+
+            </span>
+
+        </div>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="button-group">
+
+                <a
+                    href="{% url 'booking_detail' booking.id %}"
+                    class="cancel-btn">
+
+                    Cancel
+
+                </a>
+
+                <button
+                    class="delete-btn"
+                    type="submit">
+
+                    Delete Booking
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

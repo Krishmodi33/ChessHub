@@ -1,0 +1,299 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChessHub | Register</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background-image:
+          radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.3), transparent 45%),
+          radial-gradient(circle at 85% 80%, rgba(240, 185, 58, 0.16), transparent 45%),
+          url("{% static 'images/bg-pattern.png' %}");
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+        background-color: #0a1120;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 40px;
+      }
+
+      .container {
+        width: 1000px;
+        min-height: 500px;
+        display: flex;
+        background: rgba(30, 41, 59, 0.75);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      }
+
+      .left {
+        position: relative;
+        width: 45%;
+        background: linear-gradient(150deg, #2563eb, #1d4ed8 60%, #163a8f);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 50px;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .left::before {
+        content: "";
+        position: absolute;
+        top: -30%;
+        left: -20%;
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, rgba(240, 185, 58, 0.35), transparent 70%);
+        pointer-events: none;
+      }
+
+      .right {
+        width: 55%;
+        padding: 50px;
+      }
+
+      .left h1 {
+        font-size: 42px;
+        margin-bottom: 20px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        z-index: 1;
+      }
+
+      .left p {
+        opacity: 0.9;
+        line-height: 28px;
+        z-index: 1;
+      }
+
+      .right h2 {
+        color: white;
+        margin-bottom: 25px;
+        background: linear-gradient(135deg, #fff, #ffd876);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+      }
+
+      form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .full {
+        grid-column: span 2;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        background: rgba(51, 65, 85, 0.6);
+        color: white;
+        outline: none;
+        font-size: 15px;
+        transition: 0.3s;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #f0b93a;
+        box-shadow: 0 0 0 3px rgba(240, 185, 58, 0.15);
+      }
+
+      input::placeholder {
+        color: #cbd5e1;
+      }
+
+      input[type="file"] {
+        padding: 10px;
+        background: rgba(51, 65, 85, 0.6);
+      }
+
+      button {
+        grid-column: span 2;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4);
+      }
+
+      .error {
+        background: rgba(127, 29, 29, 0.6);
+        border: 1px solid rgba(220, 38, 38, 0.4);
+        color: #fecaca;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+
+      .login {
+        margin-top: 20px;
+        text-align: center;
+        color: white;
+      }
+
+      .login a {
+        color: #ffd876;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .login a:hover {
+        text-decoration: underline;
+      }
+
+      .chess-img {
+        width: 250px;
+        margin-top: 30px;
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+        animation: float 4s ease-in-out infinite;
+        z-index: 1;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 850px) {
+        .container {
+          flex-direction: column;
+        }
+
+        .left,
+        .right {
+          width: 100%;
+        }
+
+        form {
+          grid-template-columns: 1fr;
+        }
+
+        .full,
+        button {
+          grid-column: span 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="left">
+        <h1>♟ ChessHub</h1>
+
+        <p>
+          Join ChessHub and book your chess tables effortlessly. Manage your
+          bookings, profile and tournaments in one place.
+        </p>
+
+        <img
+          src="{% static 'images/chess.png' %}"
+          alt="Chess Illustration"
+          class="chess-img"
+        />
+      </div>
+
+      <div class="right">
+        <h2>Create Account</h2>
+
+        <form
+          method="POST"
+          action="{% url 'register' %}"
+          enctype="multipart/form-data"
+        >
+          {% csrf_token %} {% if form.errors %}
+          <div class="error">
+            <ul>
+              {% for field in form %} {% for error in field.errors %}
+              <li>{{ field.label }}: {{ error }}</li>
+              {% endfor %} {% endfor %} {% for error in form.non_field_errors %}
+              <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          <input type="text" name="full_name" placeholder="Full Name" />
+
+          <input type="number" name="age" placeholder="Age" />
+
+          <select name="gender">
+            <option selected disabled>Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+
+          <input
+            class="full"
+            type="email"
+            name="email"
+            placeholder="Email Address"
+          />
+
+          <input type="password" name="password" placeholder="Password" />
+
+          <input class="full" type="file" name="profile_picture" />
+
+          <button>Create Account</button>
+        </form>
+
+        <div class="login">
+          Already have an account?
+
+          <a href="{% url 'login' %}"> Login </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
