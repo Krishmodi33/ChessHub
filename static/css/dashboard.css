@@ -109,12 +109,11 @@ button {
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
   margin-bottom: 45px;
 }
 
 .logo img {
-  width: 92px;
+  width: 72px;
   filter: drop-shadow(0 4px 12px rgba(240, 185, 58, 0.35));
 }
 

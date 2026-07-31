@@ -1,5 +1,6 @@
 import json
 import logging
+from urllib.parse import urlencode
 
 import razorpay
 
@@ -7,6 +8,8 @@ from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.http import HttpResponse, JsonResponse
+from django.shortcuts import redirect
+from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
@@ -183,6 +186,90 @@ def verify_payment(request):
         }, status=500)
 
     return JsonResponse({"success": True})
+
+
+def _redirect_with_status(url_name, **params):
+    return redirect(f"{reverse(url_name)}?{urlencode(params)}")
+
+
+@csrf_exempt
+@require_POST
+def payment_callback(request):
+    """
+    Target of Razorpay's `callback_url`. Razorpay always redirects the
+    full browser tab here after checkout completes - including the
+    bank-authorization-page flows that never return control to our
+    page's JS (the case handler()/verify-payment could never handle).
+
+    This is a cross-site POST from razorpay.com, so the browser will
+    NOT attach our session cookie (SameSite=Lax excludes cross-site
+    POSTs) - request.user is unreliable here. We look the order up by
+    razorpay_order_id only (same as the webhook) and use the user
+    already stored on PaymentOrder, and avoid touching request.session
+    entirely so we don't clobber the real session cookie with a fresh
+    anonymous one on redirect.
+    """
+
+    order_id = request.POST.get("razorpay_order_id")
+    payment_id = request.POST.get("razorpay_payment_id")
+    signature = request.POST.get("razorpay_signature")
+
+    if not (order_id and payment_id and signature):
+        # Razorpay sends this when the payment failed/was cancelled
+        # rather than succeeded.
+        logger.info("Razorpay callback without a completed payment: %s", dict(request.POST))
+        return _redirect_with_status(
+            "book_slot",
+            payment="failed",
+            reason="Payment was not completed.",
+        )
+
+    try:
+        client.utility.verify_payment_signature({
+            "razorpay_order_id": order_id,
+            "razorpay_payment_id": payment_id,
+            "razorpay_signature": signature,
+        })
+    except razorpay.errors.SignatureVerificationError:
+        logger.warning("Razorpay callback signature verification failed for order %s", order_id)
+        return _redirect_with_status(
+            "book_slot",
+            payment="failed",
+            reason="Payment verification failed.",
+        )
+
+    try:
+        with transaction.atomic():
+
+            try:
+                payment_order = PaymentOrder.objects.select_for_update().get(
+                    razorpay_order_id=order_id
+                )
+            except PaymentOrder.DoesNotExist:
+                logger.warning("Razorpay callback for unknown order_id=%s", order_id)
+                return _redirect_with_status(
+                    "book_slot",
+                    payment="failed",
+                    reason="We couldn't find this order.",
+                )
+
+            if payment_order.fulfilled:
+                return _redirect_with_status("booking_list", payment="success")
+
+            success, message = _fulfill_payment_order(payment_order, payment_id)
+
+    except Exception:
+        logger.exception("payment_callback failed for order_id=%s", order_id)
+        return _redirect_with_status(
+            "book_slot",
+            payment="failed",
+            reason="Payment succeeded but we couldn't confirm your booking. Please contact support.",
+        )
+
+    if not success:
+        return _redirect_with_status("book_slot", payment="failed", reason=message)
+
+    return _redirect_with_status("booking_list", payment="success")
 
 
 @csrf_exempt

@@ -552,52 +552,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
               description: "ChessHub Booking",
 
-              handler: function (response) {
-                // Verify the signature server-side and persist the
-                // booking only once Razorpay + Django both agree the
-                // payment is genuine.
-                fetch("/payment/verify-payment/", {
-                  method: "POST",
-
-                  headers: {
-                    "Content-Type": "application/json",
-                    "X-CSRFToken": getCookie("csrftoken"),
-                  },
-
-                  body: JSON.stringify({
-                    razorpay_order_id: response.razorpay_order_id,
-                    razorpay_payment_id: response.razorpay_payment_id,
-                    razorpay_signature: response.razorpay_signature,
-
-                    booking: {
-                      plan: selectedPlan,
-                      dates: selectedDates,
-                      table: selectedTable,
-                      time: selectedTime,
-                      weekdays: selectedWeekdays,
-                    },
-                  }),
-                })
-                  .then((r) => r.json())
-
-                  .then((result) => {
-                    if (!result.success) {
-                      alert(result.message);
-                      return;
-                    }
-
-                    alert("Payment successful! Your booking is confirmed.");
-
-                    window.location.href = "/booking-management/";
-                  })
-
-                  .catch((err) => {
-                    console.error("Payment verification failed", err);
-                    alert(
-                      "Payment succeeded but we couldn't confirm your booking. Please contact support.",
-                    );
-                  });
-              },
+              // Razorpay always redirects the full browser tab to
+              // this URL once checkout completes - including payment
+              // methods that require a bank-authorization page and
+              // never hand control back to this page's JS (a plain
+              // `handler` callback silently never fires in that case).
+              // The redirect is a real page load, so it works
+              // regardless of what happens to this tab's JS context.
+              callback_url: window.location.origin + "/payment/callback/",
 
               modal: {
                 ondismiss: function () {

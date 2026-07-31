@@ -13,6 +13,9 @@ from .forms import RescheduleBookingForm
 @login_required(login_url="login")
 def booking_list(request):
 
+    if request.GET.get("payment") == "success":
+        messages.success(request, "Payment successful! Your booking is confirmed.")
+
     bookings = Booking.objects.filter(
         user=request.user
     ).select_related(

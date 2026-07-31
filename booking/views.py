@@ -17,6 +17,12 @@ from .services import BookingService
 @login_required(login_url="login")
 def book_slot(request):
 
+    if request.GET.get("payment") == "failed":
+        messages.error(
+            request,
+            request.GET.get("reason") or "Payment failed. Please try again."
+        )
+
     form = BookingForm()
 
     return render(

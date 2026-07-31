@@ -21,4 +21,10 @@ urlpatterns = [
         name="razorpay_webhook"
     ),
 
+    path(
+        "callback/",
+        views.payment_callback,
+        name="payment_callback"
+    ),
+
 ]
