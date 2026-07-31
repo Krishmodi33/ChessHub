@@ -13,6 +13,13 @@
     />
 
     <style>
+      :root {
+        --green: #69923e;
+        --green-dark: #4e7837;
+        --gold: #f0b93a;
+        --gold-light: #ffd876;
+      }
+
       * {
         margin: 0;
         padding: 0;
@@ -22,14 +29,14 @@
 
       body {
         background-image:
-          radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.3), transparent 45%),
+          radial-gradient(circle at 15% 20%, rgba(105, 146, 62, 0.3), transparent 45%),
           radial-gradient(circle at 85% 80%, rgba(240, 185, 58, 0.16), transparent 45%),
           url("{% static 'images/bg-pattern.png' %}");
         background-position: center center;
         background-repeat: no-repeat;
         background-size: cover;
         background-attachment: fixed;
-        background-color: #0a1120;
+        background-color: #14150f;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -41,7 +48,7 @@
         width: 1000px;
         min-height: 500px;
         display: flex;
-        background: rgba(30, 41, 59, 0.75);
+        background: rgba(37, 38, 30, 0.75);
         backdrop-filter: blur(18px);
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 22px;
@@ -52,7 +59,10 @@
       .left {
         position: relative;
         width: 45%;
-        background: linear-gradient(150deg, #2563eb, #1d4ed8 60%, #163a8f);
+        background-image:
+          repeating-conic-gradient(rgba(255, 255, 255, 0.045) 0% 25%, transparent 0% 50%),
+          linear-gradient(150deg, var(--green), var(--green-dark) 60%, #33501f);
+        background-size: 28px 28px, auto;
         color: white;
         display: flex;
         justify-content: center;
@@ -123,7 +133,7 @@
         padding: 14px;
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 10px;
-        background: rgba(51, 65, 85, 0.6);
+        background: rgba(44, 46, 36, 0.6);
         color: white;
         outline: none;
         font-size: 15px;
@@ -131,12 +141,12 @@
       }
 
       input:focus {
-        border-color: #f0b93a;
+        border-color: var(--gold);
         box-shadow: 0 0 0 3px rgba(240, 185, 58, 0.15);
       }
 
       input::placeholder {
-        color: #94a3b8;
+        color: #b5b3ac;
       }
 
       button {
@@ -144,19 +154,19 @@
         padding: 14px;
         border: none;
         border-radius: 10px;
-        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        background: linear-gradient(135deg, var(--green), var(--green-dark));
         color: white;
         font-size: 16px;
         font-weight: 600;
         cursor: pointer;
         transition: 0.3s;
         margin-top: 10px;
-        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        box-shadow: 0 10px 25px rgba(105, 146, 62, 0.3);
       }
 
       button:hover {
         transform: translateY(-2px);
-        box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4);
+        box-shadow: 0 15px 30px rgba(105, 146, 62, 0.45);
       }
 
       .error {

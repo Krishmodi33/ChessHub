@@ -11,23 +11,26 @@
 
 /* Theme */
 :root {
-  --bg: #0f172a;
-  --sidebar: #111827;
-  --card: #1e293b;
-  --card-dark: #16213e;
+  --bg: #14150f;
+  --sidebar: #1c1d17;
+  --card: #25261e;
+  --card-dark: #1a1b15;
 
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
+  --primary: #69923e;
+  --primary-dark: #4e7837;
 
   --gold: #f0b93a;
   --gold-light: #ffd876;
 
-  --text: #fff;
-  --text-light: #94a3b8;
+  --wood-light: #ebecd0;
+  --wood-dark: #779556;
 
-  --success: #16a34a;
-  --warning: #f59e0b;
-  --danger: #dc2626;
+  --text: #fff;
+  --text-light: #b5b3ac;
+
+  --success: #69923e;
+  --warning: #f0b93a;
+  --danger: #c9433f;
 
   --border: rgba(255, 255, 255, 0.08);
 
@@ -42,7 +45,7 @@
 body {
   background-color: var(--bg);
   background-image:
-    radial-gradient(circle at 10% -10%, rgba(37, 99, 235, 0.22), transparent 45%),
+    radial-gradient(circle at 10% -10%, rgba(105, 146, 62, 0.2), transparent 45%),
     radial-gradient(circle at 90% 0%, rgba(240, 185, 58, 0.1), transparent 40%);
   background-attachment: fixed;
   color: var(--text);
@@ -92,7 +95,7 @@ textarea {
 }
 
 ::-webkit-scrollbar-track {
-  background: #111827;
+  background: var(--sidebar);
 }
 
 /* Main Content */
@@ -139,10 +142,30 @@ textarea {
 .section-title,
 .weekday-container h3,
 .time-section h2 {
+  position: relative;
   font-size: 22px;
   font-weight: 600;
   margin-bottom: 20px;
+  padding-bottom: 14px;
   color: var(--text);
+}
+
+.section-title::after,
+.weekday-container h3::after,
+.time-section h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 120px;
+  height: 4px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--wood-dark) 0 12px,
+    var(--wood-light) 12px 24px
+  );
+  border-radius: 4px;
+  opacity: 0.55;
 }
 
 /* Main Booking Grid */
@@ -160,7 +183,7 @@ textarea {
 .plan-card,
 .calendar-panel,
 .summary-card {
-  background: linear-gradient(160deg, rgba(30, 41, 59, 0.85), rgba(20, 27, 41, 0.85));
+  background: linear-gradient(160deg, rgba(37, 38, 30, 0.85), rgba(24, 25, 19, 0.85));
   backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -249,7 +272,7 @@ textarea {
 .plan-card h2 {
   margin-bottom: 10px;
   font-size: 42px;
-  color: #60a5fa;
+  color: var(--green-light, #81b64c);
 }
 
 .plan-card span {
@@ -260,7 +283,7 @@ textarea {
 .plan-card.active {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   border: none;
-  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 15px 35px rgba(105, 146, 62, 0.35);
 }
 
 .plan-card.active * {
@@ -289,6 +312,13 @@ textarea {
 
 .plan-card:active {
   transform: scale(0.98);
+}
+
+/* Monthly Premium ribbon (decorative only, no markup/JS impact) */
+.plan-card[data-plan="monthly"] h3::before {
+  content: "\265B";
+  margin-right: 8px;
+  color: var(--gold-light);
 }
 
 .weekday-container,
@@ -375,7 +405,7 @@ textarea {
 
 .fc-event.holiday{
 
-    background:#ef4444 !important;
+    background:var(--danger) !important;
 
     border:none !important;
 
@@ -389,9 +419,9 @@ textarea {
 /* Booked Slot */
 
 .time-card.booked {
-  background: rgba(220, 38, 38, 0.12);
-  color: #f87171;
-  border-color: rgba(220, 38, 38, 0.35);
+  background: rgba(201, 67, 63, 0.12);
+  color: #e2837f;
+  border-color: rgba(201, 67, 63, 0.35);
   cursor: not-allowed;
   opacity: 0.8;
 }
@@ -488,7 +518,7 @@ textarea {
 }
 
 .fc-daygrid-day:hover {
-  background: #23344f;
+  background: #2f3126;
 }
 
 .fc-daygrid-day-number {
@@ -657,12 +687,12 @@ textarea {
   font-size: 16px;
   font-weight: 700;
   transition: var(--transition);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 8px 20px rgba(105, 146, 62, 0.3);
 }
 
 #proceedBtn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 15px 30px rgba(105, 146, 62, 0.45);
 }
 
 #proceedBtn:disabled {
@@ -812,13 +842,13 @@ input:focus-visible,
 select:focus-visible {
   outline: none;
 
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 0 0 3px rgba(105, 146, 62, 0.3);
 }
 
 .loading {
   position: relative;
   overflow: hidden;
-  background: #1f2937;
+  background: #1f2117;
 }
 
 .loading::after {
@@ -855,15 +885,15 @@ select:focus-visible {
 }
 
 .success-message {
-  background: rgba(22, 163, 74, 0.12);
-  border: 1px solid rgba(22, 163, 74, 0.3);
-  color: #4ade80;
+  background: rgba(105, 146, 62, 0.15);
+  border: 1px solid rgba(105, 146, 62, 0.35);
+  color: #a3cd7a;
 }
 
 .error-message {
-  background: rgba(220, 38, 38, 0.12);
-  border: 1px solid rgba(220, 38, 38, 0.3);
-  color: #f87171;
+  background: rgba(201, 67, 63, 0.12);
+  border: 1px solid rgba(201, 67, 63, 0.3);
+  color: #e2837f;
 }
 
 /* Empty State */
@@ -889,7 +919,7 @@ button:disabled {
 
 .fc-bg-event.holiday{
 
-    background:#f59e0b !important;
+    background:var(--warning) !important;
 
     opacity:.35;
 
@@ -897,7 +927,7 @@ button:disabled {
 
 .fc-daygrid-event.booked{
 
-    background:#ef4444 !important;
+    background:var(--danger) !important;
 
     border:none;
 
@@ -908,8 +938,8 @@ button:disabled {
 .fc-daygrid-day.selected-date {
     background: linear-gradient(
         135deg,
-        var(--primary),
-        var(--primary-dark)
+        var(--gold),
+        var(--gold-light)
     ) !important;
 }
 
@@ -918,15 +948,15 @@ button:disabled {
 }
 
 .fc-daygrid-day.selected-date .fc-daygrid-day-number {
-    color: #fff !important;
+    color: #1a1305 !important;
     font-weight: 700;
 }
 
 .fc-daygrid-day.selected-date:hover {
     background: linear-gradient(
         135deg,
-        var(--primary),
-        var(--primary-dark)
+        var(--gold),
+        var(--gold-light)
     ) !important;
 }
 
