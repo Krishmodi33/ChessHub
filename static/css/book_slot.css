@@ -98,16 +98,6 @@ textarea {
   background: var(--sidebar);
 }
 
-/* Main Content */
-
-.main {
-  flex: 1;
-  margin-left: 270px;
-  min-height: 100vh;
-  padding: 35px;
-  background: var(--bg);
-}
-
 /* Booking Wrapper */
 
 .booking-wrapper {
@@ -722,10 +712,6 @@ textarea {
 }
 
 @media (max-width: 992px) {
-  .main {
-    padding: 25px;
-  }
-
   .plans {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -736,11 +722,6 @@ textarea {
 }
 
 @media (max-width: 768px) {
-  .main {
-    margin-left: 0;
-    padding: 20px;
-  }
-
   .plans,
   .weekday-grid,
   .time-grid {
