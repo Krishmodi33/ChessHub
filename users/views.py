@@ -10,6 +10,7 @@ from django.contrib.auth.models import User
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from .models import *
 from .forms import RegisterForm
+from .jwt_auth import jwt_required
 
 @ensure_csrf_cookie
 @csrf_protect
@@ -133,3 +134,14 @@ def obtain_jwt_token(request):
 def logout_view(request):
     logout(request)
     return redirect("login")
+
+
+@jwt_required
+def jwt_me(request):
+    profile = getattr(request.user, "profile", None)
+
+    return JsonResponse({
+        "id": request.user.id,
+        "email": request.user.email,
+        "full_name": profile.full_name if profile else "",
+    })
